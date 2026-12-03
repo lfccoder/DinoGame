@@ -1,8 +1,10 @@
 import pygame
-
+import time
 
 
 class Obstacle(pygame.sprite.Sprite):
+
+    bonus = 0
     width = 32
     height = 32
     posX = 0
@@ -24,5 +26,13 @@ class Obstacle(pygame.sprite.Sprite):
 
     def update(self):
         self.hitbox = pygame.Rect(self.posX, self.posY, self.width, self.height)
+
+    timer = 0
+    timer += 1
+
+    if timer > 3600:
+        bonus += 1
+        timer = 0
+
 
 

@@ -1,3 +1,5 @@
+import sys
+
 import pygame
 
 
@@ -43,7 +45,7 @@ class dino:
     animation_timer = 0
 
     obs_spawn_pos_x = 850
-    obs_spawn_pos_y = 142
+    obs_spawn_pos_y = 345
 
     world_speed = 10.0
     obs_spawn_min = 35
@@ -55,22 +57,23 @@ class dino:
     font = pygame.font.SysFont("Arial", 20)
     scoretext = font.render("Score: 0", True, (255, 255, 255))
     score = 0
+    dead = False
     secondtimer = 0
 
 
     is_jumping = False
-    player_y = 100
-    ground_y = 100
+    player_y = 300
+    ground_y = 300
     velocity_y = 0.0
     gravity = 0.6
     jump_velocity = -10
-
 
     is_crouching = False
 
     playerhitbox = pygame.Rect(121.5, player_y + 3, 54, 69)
 
     def RunGame(self):
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -87,10 +90,20 @@ class dino:
              #   self.dino_sprite_index = 5, 16
               #  running = False
 
-        if self.is_crouching:
-            self.dino_sprite_index = 3, 4
+        for o in self.obstacles:
+            o.update()
+            if o.hitbox.colliderect(self.playerhitbox):
+                if not self.dead:
+                    self.dead = True
+                    self.current_sprite_index = 5
+
+        if not self.dead:
+            if self.is_crouching:
+                self.dino_sprite_index = (3, 4)
+            else:
+                self.dino_sprite_index = (0, 2)
         else:
-            self.dino_sprite_index = 0, 2
+            self.dino_sprite_index = (5, 16)
 
         self.animation_timer += 1
         if self.animation_timer >= 10:
@@ -98,8 +111,11 @@ class dino:
             self.animation_timer = 0
             self.current_sprite_index += 1
             if self.current_sprite_index > self.dino_sprite_index[1]:
-                self.current_sprite_index = self.dino_sprite_index[0]
-
+                if self.dead:
+                    pygame.quit()
+                    sys.exit()
+                else:
+                    self.current_sprite_index = self.dino_sprite_index[0]
         self.obs_spawn_timer += 1
 
         if self.obs_spawn_timer >= self.obs_spawn_run:
@@ -146,11 +162,9 @@ class dino:
 
 
 
-        for o in self.obstacles:
-            o.update()
-            if o.hitbox.colliderect(self.playerhitbox):
-                self.score = 0
-                self.obstacles.remove(o)
+
+
+
 
 
 
