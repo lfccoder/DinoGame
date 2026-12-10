@@ -104,7 +104,7 @@ class dino:
                 self.dino_sprite_index = (0, 2)
         else:
             self.dino_sprite_index = (5, 16)
-
+            obs.pause()
         self.animation_timer += 1
         if self.animation_timer >= 10:
             #self.current_sprite_index = (self.current_sprite_index + 1) % len(self.dino_sprites)
@@ -112,6 +112,7 @@ class dino:
             self.current_sprite_index += 1
             if self.current_sprite_index > self.dino_sprite_index[1]:
                 if self.dead:
+
                     pygame.quit()
                     sys.exit()
                 else:
